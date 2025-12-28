@@ -1,0 +1,62 @@
+@if (loading) {
+    <div class="center">
+        <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    </div>
+} @else {
+    @if (errorMsg) {
+    <p class="error">{{ errorMsg }}</p>
+
+    <button mat-stroked-button (click)="back()">
+        <mat-icon>arrow_back</mat-icon>
+        Back
+    </button>
+    } @else if (artwork) {
+    <div class="header">
+        <h1 class="title">{{ artwork.title }}</h1>
+
+        <button mat-stroked-button (click)="back()">
+            <mat-icon>arrow_back</mat-icon>
+            Back
+        </button>
+    </div>
+
+    @if (imageUrl) {
+        <img class="hero-img" [src]="imageUrl" [alt]="artwork.title" />
+    }
+
+    <button mat-raised-button (click)="toggleDetails()">
+        {{ showAll ? 'Hide details' : 'Show all details' }}
+    </button>
+
+    @if (showAll) {
+        <mat-accordion class="details">
+            <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>Basic info</mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <p><strong>Artist:</strong> {{ artwork.artist_title || '-' }}</p>
+            <p><strong>Date:</strong> {{ artwork.date_display || '-' }}</p>
+            <p><strong>Origin:</strong> {{ artwork.place_of_origin || '-' }}</p>
+            </mat-expansion-panel>
+
+            <mat-expansion-panel>
+            <mat-expansion-panel-header>
+                <mat-panel-title>More</mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <p><strong>Medium:</strong> {{ artwork.medium_display || '-' }}</p>
+            <p><strong>Dimensions:</strong> {{ artwork.dimensions || '-' }}</p>
+            <p><strong>Credit:</strong> {{ artwork.credit_line || '-' }}</p>
+            </mat-expansion-panel>
+        </mat-accordion>
+        }
+    } @else {
+        <p>No artwork found.</p>
+
+        <button mat-stroked-button (click)="back()">
+        <mat-icon>arrow_back</mat-icon>
+        Back
+        </button>
+    }
+}

@@ -1,0 +1,10 @@
+<mat-card class="card" (click)="goToDetail()">
+    @if (imageUrl) {
+        <img class="card__img" [src]="imageUrl" [alt]="item.title" loading="lazy" decoding="async" />
+    }
+
+    <div class="card__content">
+        <h3 class="card__title">{{ item.title }}</h3>
+        <p class="card__subtitle">{{ item.artist_title || 'Unknown artist' }}</p>
+    </div>
+</mat-card>

@@ -1,0 +1,39 @@
+:host {
+    display: block;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+}
+
+.mat-mdc-row {
+    cursor: pointer;
+    transition: background-color 120ms ease;
+}
+
+.mat-mdc-row:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.mat-mdc-header-cell {
+    font-weight: 600;
+}
+
+.mat-mdc-cell,
+.mat-mdc-header-cell {
+    padding: 14px 16px;
+    white-space: nowrap;
+}
+
+.cell--title {
+    max-width: 560px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

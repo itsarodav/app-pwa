@@ -1,0 +1,24 @@
+<div class="table-wrap">
+    <table mat-table [dataSource]="items" class="mat-elevation-z1">
+
+        <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let row" class="cell--title" (click)="goToDetail(row.id)">
+            {{ row.title }}
+        </td>
+        </ng-container>
+
+        <ng-container matColumnDef="artist">
+        <th mat-header-cell *matHeaderCellDef>Artist</th>
+        <td mat-cell *matCellDef="let row" (click)="goToDetail(row.id)">
+            {{ row.artist_title || '-' }}
+        </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    </table>
+</div>
+
+

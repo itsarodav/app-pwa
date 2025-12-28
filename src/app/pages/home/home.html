@@ -1,0 +1,25 @@
+<div class="topbar">
+    <div class="spacer"></div>
+
+    <button mat-icon-button (click)="viewMode='cards'" [disabled]="viewMode==='cards'">
+        <mat-icon>view_module</mat-icon>
+    </button>
+
+    <button mat-icon-button (click)="viewMode='table'" [disabled]="viewMode==='table'">
+        <mat-icon>table_rows</mat-icon>
+    </button>
+</div>
+
+@if (loading) {
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    } @else {
+    @if (viewMode === 'cards') {
+        <div class="cards" @fadeSlideIn>
+        @for (art of artworks; track art.id) {
+            <app-base-card [item]="art"></app-base-card>
+        }
+        </div>
+    } @else {
+        <app-base-grid [items]="artworks"></app-base-grid>
+    }
+}
